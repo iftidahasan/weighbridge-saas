@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Compile all Python files
+        run: |
+          python -m py_compile backend/app/main.py backend/app/core/*.py backend/app/models/*.py backend/app/schemas/*.py backend/app/routers/*.py backend/app/services/*.py backend/app/migrations/env.py
+
+      - name: Run static site checks
+        run: |
+          node scripts/check-site.mjs
+
+      - name: Verify frontend assets exist
+        run: |
+          test -f frontend/index.html
+          test -f frontend/css/style.css
+          test -f frontend/js/app.js
+
+      - name: Verify docs present
+        run: |
+          test -f docs/API.md
+          test -f docs/DEPLOY.md
+          test -f docs/PRICING.md
+          test -f README.md
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build API image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend
+          load: true
+          tags: weighbridge-saas-api:test
+
+      - name: Build frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend
+          load: true
+          tags: weighbridge-saas-frontend:test

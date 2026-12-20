@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weighbridge ERP — Bangladesh</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Skip link -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">W</span>
+        <span class="brand-name">Weighbridge ERP</span>
+      </div>
+      <div class="header-controls">
+        <button id="langToggle" class="icon-btn" aria-label="Switch language">EN</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+        <button id="userBtn" class="icon-btn" aria-label="User menu">👤</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">☰</button>
+      <ul class="nav-list" id="navList" hidden>
+        <li><a href="#dashboard" data-nav="dashboard">Dashboard</a></li>
+        <li><a href="#weighing" data-nav="weighing">Weighing</a></li>
+        <li><a href="#tickets" data-nav="tickets">Tickets</a></li>
+        <li><a href="#parties" data-nav="parties">Parties</a></li>
+        <li><a href="#items" data-nav="items">Items</a></li>
+        <li><a href="#vehicles" data-nav="vehicles">Vehicles</a></li>
+        <li><a href="#stock" data-nav="stock">Stock</a></li>
+        <li><a href="#billing" data-nav="billing">Billing</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section id="dashboard" class="section dashboard-section">
+      <div class="container">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="status-bar">
+          <span id="syncStatus" class="status-indicator status-offline">● Offline</span>
+          <span id="tierBadge" class="tier-badge">Starter</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Today's Weighings</span>
+            <span class="stat-value" id="statWeighings">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Net Weight (kg)</span>
+            <span class="stat-value" id="statNetWeight">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Party Dues (BDT)</span>
+            <span class="stat-value" id="statDues">0</span>
+          </div>
+        </div>
+        <div class="recent-table-wrap">
+          <table class="recent-table">
+            <thead>
+              <tr><th>Ticket</th><th>Party</th><th>Vehicle</th><th>Net (kg)</th><th>Time</th></tr>
+            </thead>
+            <tbody id="recentRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="weighing" class="section weighing-section hidden">
+      <div class="container">
+        <h1 id="weighTitle">Weighing</h1>
+        <div class="weigh-card">
+          <div class="weight-display">
+            <span id="liveWeight" class="weight-value">0.000</span>
+            <span class="weight-unit">kg</span>
+          </div>
+          <div class="weigh-form" id="weighForm">
+            <div class="form-row">
+              <label>Party</label>
+              <select id="wParty" required></select>
+            </div>
+            <div class="form-row">
+              <label>Vehicle</label>
+              <select id="wVehicle" required></select>
+            </div>
+            <div class="form-row">
+              <label>Item</label>
+              <select id="wItem"></select>
+            </div>
+            <div class="form-row">
+              <label>Gross (kg)</label>
+              <input type="number" id="wGross" step="0.001" required>
+            </div>
+            <div class="form-row">
+              <label>Tare (kg)</label>
+              <input type="number" id="wTare" step="0.001" value="0">
+            </div>
+            <div class="form-row">
+              <label>Net (kg)</label>
+              <input type="number" id="wNet" step="0.001" readonly>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="btnSaveWeigh" class="btn btn-primary">Save Weighing</button>
+              <button type="button" id="btnPrintTicket" class="btn btn-secondary">Print Ticket</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tickets" class="section hidden">
+      <div class="container">
+        <h1>Tickets</h1>
+        <table class="data-table">
+          <thead><tr><th>Ticket #</th><th>Party</th><th>Vehicle</th><th>Net (kg)</th><th>Amount (BDT)</th><th>Due (BDT)</th></tr></thead>
+          <tbody id="ticketRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="parties" class="section hidden">
+      <div class="container">
+        <h1>Parties</h1>
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Name (বাংলা)</th><th>Phone</th><th>Due (BDT)</th></tr></thead>
+          <tbody id="partyRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="items" class="section hidden">
+      <div class="container">
+        <h1>Items</h1>
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Unit</th><th>Rate (BDT)</th></tr></thead>
+          <tbody id="itemRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="vehicles" class="section hidden">
+      <div class="container">
+        <h1>Vehicles</h1>
+        <table class="data-table">
+          <thead><tr><th>Number</th><th>Owner</th><th>Tare (kg)</th></tr></thead>
+          <tbody id="vehicleRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="stock" class="section hidden">
+      <div class="container">
+        <h1>Stock</h1>
+        <table class="data-table">
+          <thead><tr><th>Item</th><th>In (kg)</th><th>Out (kg)</th><th>Balance (kg)</th></tr></thead>
+          <tbody id="stockRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="billing" class="section hidden">
+      <div class="container">
+        <h1>Billing &amp; Plan</h1>
+        <div class="tier-cards">
+          <div class="tier-card">
+            <h3>Starter</h3>
+            <p class="price">৳999 / month</p>
+            <ul><li>500 weighings/mo</li><li>1 user</li><li>1 location</li><li>SMS alerts</li></ul>
+          </div>
+          <div class="tier-card">
+            <h3>Growth</h3>
+            <p class="price">৳1,999 / month</p>
+            <ul><li>2,500 weighings/mo</li><li>3 users</li><li>2 locations</li><li>Excel export</li></ul>
+          </div>
+          <div class="tier-card">
+            <h3>Enterprise</h3>
+            <p class="price">৳3,999 / month</p>
+            <ul><li>10,000 weighings/mo</li><li>50 users</li><li>100 locations</li><li>API + priority</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Weighbridge ERP SaaS — Bangladesh · Offline-first · ৳999–৳3,999/month</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
